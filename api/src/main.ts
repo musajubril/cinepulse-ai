@@ -20,7 +20,7 @@ async function bootstrap() {
   app.use(helmet());
   app.use(cookieParser());
   app.enableCors({
-    origin: [frontendUrl, 'http://localhost:3001'],
+    origin: true,
     credentials: true,
     exposedHeaders: ['X-Cache', 'X-Upstream-Latency-Ms', 'X-Data-Source', 'X-Request-Id', 'X-Response-Time-Ms', 'X-Degraded-Mode'],
   });

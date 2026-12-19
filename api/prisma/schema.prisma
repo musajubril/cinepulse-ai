@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                   String          @id @default(cuid())
+  email                String          @unique
+  name                 String
+  passwordHash         String
+  plan                 String          @default("FREE") // FREE | PRO
+  subscriptionStatus   String          @default("INACTIVE") // INACTIVE | ACTIVE | TRIALING | PAST_DUE | CANCELED
+  stripeCustomerId     String?         @unique
+  stripeSubscriptionId String?         @unique
+  currentPeriodEnd     DateTime?
+  createdAt            DateTime        @default(now())
+  updatedAt            DateTime        @updatedAt
+
+  libraryItems         LibraryItem[]
+  aiGenerations        AiGeneration[]
+  webhookEvents        StripeWebhookEvent[]
+}
+
+model LibraryItem {
+  id          String   @id @default(cuid())
+  userId      String
+  tmdbId      Int
+  mediaType   String   // movie | tv
+  title       String
+  posterPath  String?
+  releaseYear String?
+  genresJson  String   @default("[]")
+  voteAverage Float    @default(0)
+  status      String   @default("WATCHLIST") // WATCHLIST | WATCHED
+  userRating  Int?     // 1-5
+  moodTags    String   @default("[]")
+  notes       String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, tmdbId, mediaType])
+  @@index([userId, status])
+}
+
+model AiGeneration {
+  id                    String   @id @default(cuid())
+  userId                String
+  kind                  String   // RECOMMENDATIONS | WATCH_PLAN | REFINEMENT
+  promptSummary         String
+  interactionId         String?
+  previousInteractionId String?
+  aiMode                String   @default("live") // live | sandbox
+  modelUsed             String
+  resultJson            String
+  latencyMs             Int      @default(0)
+  createdAt             DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+model StripeWebhookEvent {
+  id            String   @id @default(cuid())
+  stripeEventId String   @unique
+  eventType     String
+  userId        String?
+  source        String   @default("stripe") // stripe | sandbox
+  status        String   @default("PROCESSED") // PROCESSED | IGNORED | FAILED
+  summary       String
+  payloadJson   String
+  processedAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@index([userId, processedAt])
+}

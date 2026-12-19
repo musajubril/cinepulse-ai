@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+  --bg-canvas: #08090d;
+  --bg-surface: #11131b;
+  --bg-elevated: #171a24;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --accent-amber: #f59e0b;
+  --accent-crimson: #e11d48;
+  --ink-primary: #f4f4f5;
+  --ink-muted: #9ca3af;
+}
+
+body {
+  background: radial-gradient(circle at 20% -10%, rgba(245, 158, 11, 0.09), transparent 42%),
+    radial-gradient(circle at 85% 0%, rgba(225, 29, 72, 0.08), transparent 38%),
+    var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+}
+
+.font-mono-code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+/* Native top-layer modal dialog backdrop (modern-web-guidance: light-dismiss-a-dialog) */
+dialog.cp-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1.25rem;
+  background: #11131b;
+  color: var(--ink-primary);
+  max-width: min(92vw, 52rem);
+  max-height: 88vh;
+  overflow: auto;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.72);
+}
+
+dialog.cp-dialog::backdrop {
+  background-color: rgba(4, 5, 9, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Container-query responsive media cards (modern-web-guidance: size-aware-styling) */
+.media-card-container {
+  container-type: inline-size;
+}
+
+.media-card-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.media-card-poster {
+  aspect-ratio: 2 / 3;
+  width: 100%;
+  flex-shrink: 0;
+}
+
+.media-card-extra {
+  display: none;
+}
+
+@container (min-width: 440px) {
+  .media-card-layout {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .media-card-poster {
+    width: 148px;
+    aspect-ratio: 2 / 3;
+  }
+
+  .media-card-extra {
+    display: block;
+  }
+}
+
+/* Post-interaction form validation (modern-web-guidance: validate-input-after-interaction) */
+.cp-field .cp-error-msg {
+  display: none;
+  color: #fb7185;
+  font-size: 0.8125rem;
+  margin-top: 0.35rem;
+}
+
+.cp-field input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #f43f5e;
+  background-color: rgba(244, 63, 94, 0.08);
+}
+
+.cp-field input:is(:user-invalid, .user-invalid-fallback) + .cp-error-msg,
+.cp-field .cp-input-wrap:has(input:is(:user-invalid, .user-invalid-fallback)) + .cp-error-msg {
+  display: block;
+}
+
+.cp-field:has(input:is(:user-invalid, .user-invalid-fallback)) .cp-rules-list {
+  color: #fda4af;
+}
+
+.cp-field input:is(:user-valid, .user-valid-fallback) {
+  border-color: #10b981;
+}
+
+/* Preserve layout height when hiding satisfied rules so submit button never jumps */
+.cp-field:has(input:is(:user-valid, .user-valid-fallback)) .cp-rules-list {
+  visibility: hidden;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}

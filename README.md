@@ -7,8 +7,9 @@
 [![Stripe Billing](https://img.shields.io/badge/Stripe-Test_Mode_Webhooks-635BFF?logo=stripe&logoColor=white)](https://stripe.com)
 [![Prisma ORM](https://img.shields.io/badge/Prisma-SQLite_%2F_PostgreSQL-2D3748?logo=prisma&logoColor=white)](https://www.prisma.io)
 
-> **Live Demo:** _Deploying to Vercel..._  
-> **Live API Health:** _Deploying to Vercel..._
+> **Live App (Vercel):** https://cinepulse-ai-one.vercel.app  
+> **Live API Health (Vercel NestJS):** https://cinepulse-ai-api.vercel.app/api/v1/health  
+> **GitHub Repository:** https://github.com/musajubril/cinepulse-ai
 
 **CinePulse AI** is a full-stack SaaS media discovery and curation platform built to demonstrate production-grade API engineering. It combines **structured movie and TV catalog search (TMDB)**, a **personal taste library & ratings tracker**, **Google Gemini 3.8 Flash** personalized recommendations and multi-film watch-night itineraries, and **Stripe Test-Mode subscription gating** powered by cryptographically verified, idempotent webhooks.
 
